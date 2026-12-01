@@ -1,0 +1,7 @@
+# 系统（2026-09-29）
+machine: Raspberry Pi 4 Model B Rev 1.5，Debian 13 trixie
+hostname: 16（mDNS 16.local）
+user: pi（school 设备约定，见 Docs/PI_SETUP.md）
+python: 3.13.5（系统），venv：~/aiot-venv（后端）~/pio-venv（烧录）
+crontab(pi): 无
+serial: /dev/ttyUSB0（CH340），Uno 插黑色 USB2.0 口最稳

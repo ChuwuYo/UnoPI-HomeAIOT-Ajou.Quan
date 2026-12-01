@@ -1,0 +1,7 @@
+# nmcli -t -f NAME,TYPE,AUTOCONNECT,AUTOCONNECT-PRIORITY connection show（2026-09-29）
+# 密码永不入库；重建时由 restore.sh 参数传入。
+netplan-wlan0-nj1305_5ghz:802-11-wireless:yes:0
+lo:loopback:no:0
+campus-AjouUniv:802-11-wireless:yes:-60
+hotspot-ChuwuYo:802-11-wireless:yes:-50
+netplan-eth0:802-3-ethernet:yes:0

@@ -1,0 +1,349 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+/* 语义 token（DESIGN.md 色板的实现：白底画廊 + 数据语义色 + 深色数据表面） */
+@theme {
+	--color-ink: #141414;
+	--color-canvas: #ffffff;
+	--color-hairline: oklch(0.922 0 0);
+	--color-live: #10b981;
+	--color-alarm: #ef4444;
+	--color-warn: #f59e0b;
+	--color-surface-chart: #18181b;
+	/* 外壳宽度：生成 max-w-shell，顶栏与五视图主区共用（见 src/lib/layout.ts），宽屏不长空两侧。
+	   单位用 rem 不用 px：随用户浏览器字号等比放宽（110rem = 1760px @16px 根字号），与 Tailwind 断点/容器刻度
+	   （40/48/64/80rem 等全 rem）同尺度；px 只留给 1px 描边这类"物理像素"语义。
+	   依据：web.dev《Accessible responsive design》"Use relative units"、W3C WAI SC 1.4.4 / 技术 C14、
+	   Microsoft Learn《Text scaling》"don't specify absolute sizes"。 */
+	--container-shell: 110rem;
+	/* 微字号尺度（@16px 根字号：10 / 11 / 13px）：只用 rem，跟用户字号缩放；别再写 11px 这类任意值字号类
+	   （注释里也别出现该类字面量，Tailwind 扫源码会把它当真类编译出来） */
+	--text-3xs: 0.625rem;
+	--text-2xs: 0.6875rem;
+	/* 13px 档按角色命名：mono 正文（串口终端 / 历史表数字） */
+	--text-code: 0.8125rem;
+	--shadow-card:
+		0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -16px rgb(0 0 0 / 0.12);
+	--shadow-panel-dark:
+		0 1px 2px rgb(0 0 0 / 0.25), 0 24px 48px -24px rgb(0 0 0 / 0.5);
+}
+
+:root {
+	--background: oklch(1 0 0);
+	--foreground: oklch(0.145 0 0);
+	--card: oklch(1 0 0);
+	--card-foreground: oklch(0.145 0 0);
+	--popover: oklch(1 0 0);
+	--popover-foreground: oklch(0.145 0 0);
+	--primary: oklch(0.205 0 0);
+	--primary-foreground: oklch(0.985 0 0);
+	--secondary: oklch(0.97 0 0);
+	--secondary-foreground: oklch(0.205 0 0);
+	--muted: oklch(0.97 0 0);
+	--muted-foreground: oklch(0.556 0 0);
+	--accent: oklch(0.97 0 0);
+	--accent-foreground: oklch(0.205 0 0);
+	--destructive: oklch(0.577 0.245 27.325);
+	--border: oklch(0.922 0 0);
+	--input: oklch(0.922 0 0);
+	--ring: oklch(0.708 0 0);
+	--chart-1: oklch(0.87 0 0);
+	--chart-2: oklch(0.556 0 0);
+	--chart-3: oklch(0.439 0 0);
+	--chart-4: oklch(0.371 0 0);
+	--chart-5: oklch(0.269 0 0);
+	--radius: 0.625rem;
+	--sidebar: oklch(0.985 0 0);
+	--sidebar-foreground: oklch(0.145 0 0);
+	--sidebar-primary: oklch(0.205 0 0);
+	--sidebar-primary-foreground: oklch(0.985 0 0);
+	--sidebar-accent: oklch(0.97 0 0);
+	--sidebar-accent-foreground: oklch(0.205 0 0);
+	--sidebar-border: oklch(0.922 0 0);
+	--sidebar-ring: oklch(0.708 0 0);
+}
+
+@theme inline {
+	--font-heading: var(--font-sans);
+	--font-sans: "Geist Variable", sans-serif;
+	--color-sidebar-ring: var(--sidebar-ring);
+	--color-sidebar-border: var(--sidebar-border);
+	--color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+	--color-sidebar-accent: var(--sidebar-accent);
+	--color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+	--color-sidebar-primary: var(--sidebar-primary);
+	--color-sidebar-foreground: var(--sidebar-foreground);
+	--color-sidebar: var(--sidebar);
+	--color-chart-5: var(--chart-5);
+	--color-chart-4: var(--chart-4);
+	--color-chart-3: var(--chart-3);
+	--color-chart-2: var(--chart-2);
+	--color-chart-1: var(--chart-1);
+	--color-ring: var(--ring);
+	--color-input: var(--input);
+	--color-border: var(--border);
+	--color-destructive: var(--destructive);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-accent: var(--accent);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-muted: var(--muted);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-secondary: var(--secondary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-primary: var(--primary);
+	--color-popover-foreground: var(--popover-foreground);
+	--color-popover: var(--popover);
+	--color-card-foreground: var(--card-foreground);
+	--color-card: var(--card);
+	--color-foreground: var(--foreground);
+	--color-background: var(--background);
+	--radius-sm: calc(var(--radius) * 0.6);
+	--radius-md: calc(var(--radius) * 0.8);
+	--radius-lg: var(--radius);
+	--radius-xl: calc(var(--radius) * 1.4);
+	--radius-2xl: calc(var(--radius) * 1.8);
+	--radius-3xl: calc(var(--radius) * 2.2);
+	--radius-4xl: calc(var(--radius) * 2.6);
+}
+
+.dark {
+	--background: oklch(0.145 0 0);
+	--foreground: oklch(0.985 0 0);
+	--card: oklch(0.205 0 0);
+	--card-foreground: oklch(0.985 0 0);
+	--popover: oklch(0.205 0 0);
+	--popover-foreground: oklch(0.985 0 0);
+	--primary: oklch(0.922 0 0);
+	--primary-foreground: oklch(0.205 0 0);
+	--secondary: oklch(0.269 0 0);
+	--secondary-foreground: oklch(0.985 0 0);
+	--muted: oklch(0.269 0 0);
+	--muted-foreground: oklch(0.708 0 0);
+	--accent: oklch(0.269 0 0);
+	--accent-foreground: oklch(0.985 0 0);
+	--destructive: oklch(0.704 0.191 22.216);
+	--border: oklch(1 0 0 / 10%);
+	--input: oklch(1 0 0 / 15%);
+	--ring: oklch(0.556 0 0);
+	--chart-1: oklch(0.87 0 0);
+	--chart-2: oklch(0.556 0 0);
+	--chart-3: oklch(0.439 0 0);
+	--chart-4: oklch(0.371 0 0);
+	--chart-5: oklch(0.269 0 0);
+	--sidebar: oklch(0.205 0 0);
+	--sidebar-foreground: oklch(0.985 0 0);
+	--sidebar-primary: oklch(0.488 0.243 264.376);
+	--sidebar-primary-foreground: oklch(0.985 0 0);
+	--sidebar-accent: oklch(0.269 0 0);
+	--sidebar-accent-foreground: oklch(0.985 0 0);
+	--sidebar-border: oklch(1 0 0 / 10%);
+	--sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+	* {
+		@apply border-border outline-ring/50;
+	}
+	body {
+		@apply bg-background text-foreground;
+	}
+	html {
+		@apply font-sans;
+	}
+}
+
+/* 卡片统一：24px 圆角 + 同一 hairline + 真实层次（offset + soft blur，非 halo） */
+[data-slot="card"] {
+	border-radius: 1.5rem;
+	background-color: #fff;
+	border: 1px solid rgb(0 0 0 / 0.12);
+	--tw-ring-color: transparent;
+	box-shadow:
+		0 1px 2px rgb(0 0 0 / 0.04),
+		0 12px 32px -16px rgb(0 0 0 / 0.12);
+}
+
+/* 深色数据面板：同级阴影加深，白卡阴影不漏过去 */
+.t-panel-dark[data-slot="card"] {
+	box-shadow:
+		0 1px 2px rgb(0 0 0 / 0.25),
+		0 24px 48px -24px rgb(0 0 0 / 0.5);
+}
+
+/* 图标栏吸附切换：布局动画清零，收起只剩图标轨、内容不跟动（header 一并钉死，logo 不漂移） */
+[data-slot="sidebar-container"],
+[data-slot="sidebar-gap"],
+[data-slot="sidebar-inset"],
+[data-slot="sidebar-header"] {
+	transition-duration: 0ms;
+}
+
+/* 导航键：只保留颜色过渡，宽高内边距直接吸附（黑 pill 不被挤压变形） */
+[data-slot="sidebar-menu-button"] {
+	transition-property: color, background-color, border-color;
+}
+
+/* 导航键 hover 加深（shadcn 默认 accent 太淡）；active 墨 pill 不受影响 */
+[data-slot="sidebar-menu-button"]:hover:not([data-active]) {
+	background-color: rgb(0 0 0 / 0.06);
+}
+
+/* 滚动条常驻占位：有/无滚动条的视图切换不抖动。
+   classic 滚动条的 gutter 在 padding 外侧；没条子时 gutter 按 padding 延伸来画（MDN / css-overflow-3）。
+   弹窗打开时给 html 上 dialog-open，gutter 跟遮罩同色，不关 gutter、不位移。 */
+html {
+	scrollbar-gutter: stable;
+	scrollbar-width: thin;
+	scrollbar-color: rgb(0 0 0 / 0.28) transparent;
+}
+html::-webkit-scrollbar {
+	width: 8px;
+}
+html::-webkit-scrollbar-track {
+	background: transparent;
+}
+html::-webkit-scrollbar-thumb {
+	background-color: rgb(0 0 0 / 0.28);
+	border-radius: 999px;
+	border: 2px solid transparent;
+	background-clip: content-box;
+}
+html::-webkit-scrollbar-thumb:hover {
+	background-color: rgb(0 0 0 / 0.45);
+	background-clip: content-box;
+}
+html.dialog-open {
+	background-color: rgb(0 0 0 / 0.4);
+}
+[data-slot="sidebar-menu-button"] {
+	transition-property: color, background-color, border-color;
+}
+
+/* 侧边栏选中态：墨 pill + 白字（shadcn 默认只是浅灰底，不够明显；注意 data-active 为空字符串，用存在性选择器） */
+[data-slot="sidebar-menu-button"][data-active] {
+	background-color: #09090b;
+	color: #fafafa;
+}
+
+/* 深色面板：底/字/边框一次钉死（不跟 utilities 层拼顺序，稳赢） */
+.t-panel-dark,
+.t-panel-dark.t-panel-dark .recharts-wrapper,
+.t-panel-dark.t-panel-dark .recharts-surface {
+	background-color: #18181b;
+}
+.t-panel-dark {
+	color: #fafafa;
+	border-color: rgb(255 255 255 / 0.1);
+}
+
+/* 画布底纹：极淡圆点阵（Mobbin 式画廊白） */
+.t-canvas {
+	background-color: #fff;
+	background-image: radial-gradient(rgba(0, 0, 0, 0.055) 1px, transparent 1px);
+	background-size: 22px 22px;
+}
+
+/* 重连 shimmer（transitions-dev shimmer-text 简版：纯 CSS + reduced-motion 降级） */
+.t-shimmer {
+	background: linear-gradient(
+		100deg,
+		var(--muted-foreground) 40%,
+		var(--foreground) 50%,
+		var(--muted-foreground) 60%
+	);
+	background-size: 200% 100%;
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	animation: t-shimmer 1.6s linear infinite;
+}
+
+@keyframes t-shimmer {
+	to {
+		background-position: -200% 0;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.t-shimmer {
+		animation: none;
+		color: var(--muted-foreground);
+	}
+}
+
+/* 浏览器表面：选中 / caret / 滚动条 / 数字，跟调色板走（craft-floor 最便宜的一分） */
+::selection {
+	background: rgb(16 185 129 / 0.22);
+}
+
+input,
+textarea {
+	caret-color: var(--color-live);
+}
+
+html {
+	scrollbar-color: #d4d4d8 transparent;
+}
+
+::-webkit-scrollbar {
+	width: 10px;
+	height: 10px;
+}
+::-webkit-scrollbar-thumb {
+	background: #d4d4d8;
+	border-radius: 8px;
+	border: 2px solid #fff;
+}
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+/* 分段控件按压缩放：只做 transform/opacity，不布局抖动 */
+.t-press {
+	transition:
+		transform 100ms ease-out,
+		background-color 150ms ease-out,
+		color 150ms ease-out;
+}
+.t-press:active {
+	transform: scale(0.97);
+}
+
+/* transitions-dev toast：入场慢、退场快。行内提示用，不浮层。 */
+:root {
+	--toast-open: 350ms;
+	--toast-close: 250ms;
+	--toast-distance: 16px;
+	--toast-blur: 2px;
+	--toast-scale: 0.97;
+	--toast-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.t-toast {
+	opacity: 0;
+	transform: translateY(var(--toast-distance)) scale(var(--toast-scale));
+	filter: blur(var(--toast-blur));
+	will-change: transform, opacity, filter;
+	transition:
+		opacity var(--toast-close) var(--toast-ease),
+		transform var(--toast-close) var(--toast-ease),
+		filter var(--toast-close) var(--toast-ease);
+}
+.t-toast.is-open {
+	opacity: 1;
+	transform: translateY(0) scale(1);
+	filter: blur(0);
+	transition:
+		opacity var(--toast-open) var(--toast-ease),
+		transform var(--toast-open) var(--toast-ease),
+		filter var(--toast-open) var(--toast-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+	/* 同选择器、后出现即赢，无需 !important */
+	.t-toast {
+		transition: none;
+	}
+}

@@ -1,0 +1,6 @@
+# aiot.db 体检（2026-09-29，364544 字节，已拷回本机 backups/aiot-20260929.db）
+integrity: ok
+tables: ['extremes', 'readings', 'config']
+readings: 7658 条，ts 1789617600.0 – 1790652342.9
+config: (1, 'auto', 0, 0, 30.0, 80.0, 790, 0)
+extremes: (1, 28.0, 26.5)
